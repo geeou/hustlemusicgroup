@@ -431,7 +431,7 @@ html.ad-open { overflow: hidden; }
 }
 .contact__row::before { content: ""; position: absolute; inset: 0 calc(var(--g) * -1); background: var(--ink); z-index: -1; clip-path: inset(0 100% 0 0); transition: clip-path .5s var(--inout); }
 .contact__row .mono { color: var(--i-60); transition: color .3s var(--out); }
-.contact__mail { font-size: calc(clamp(1rem, 3.3vw, 3rem) * var(--k-display)); font-weight: 500; letter-spacing: calc(-.03em + var(--track-adj)); line-height: calc(1.1 * var(--lh-display)); overflow-wrap: normal; transition: color .3s var(--out); }
+.contact__mail { font-size: calc(clamp(1.05rem, 4.6vw, 3rem) * var(--k-display)); font-weight: 500; letter-spacing: calc(-.03em + var(--track-adj)); line-height: calc(1.1 * var(--lh-display)); overflow-wrap: anywhere; transition: color .3s var(--out); }
 .contact__arr { justify-self: end; transition: transform .35s var(--out), color .3s var(--out); }
 .contact__row:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
@@ -458,8 +458,6 @@ html.ad-open { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .ft__social a:hover { color: var(--paper); } }
 .ft__copy { color: var(--p-30); }
 .ft__logo { width: clamp(120px, 11vw, 168px); aspect-ratio: 2375 / 771.8; color: var(--paper); flex-shrink: 0; }
-.ft__statement { font-size: calc(clamp(1.05rem, 2.05vw, 2.1rem) * var(--k-display)); font-weight: 500; letter-spacing: calc(-.01em + var(--track-adj)); line-height: calc(1.15 * var(--lh-display)); color: var(--paper); padding-block: clamp(28px, 3.4vw, 52px); border-top: 1px solid var(--line-2); text-wrap: balance; }
-.ft__statement span { white-space: nowrap; }
 .ft__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--p-52); font-size: .6875rem; letter-spacing: .12em; padding-top: 20px; border-top: 1px solid var(--line-2); }
 
 /* ============================================================
