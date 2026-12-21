@@ -113,38 +113,25 @@
     revIO.observe(el);
   });
 
-  /* ---------- artist window: each card opens a drawer with info, numbers and links ---------- */
-  const dlg = document.querySelector('[data-artist-dialog]');
-  if (dlg && typeof dlg.showModal === 'function') {
-    const $ = sel => dlg.querySelector(sel);
-    const close = () => dlg.open && dlg.close();
-    document.querySelectorAll('[data-artist]').forEach(card => {
-      card.querySelector('.poster__hit')?.addEventListener('click', () => {
-        const img = card.querySelector('.poster__img img');
-        const big = card.querySelector('.poster__big');
-        $('[data-ad-media]').innerHTML = img
-          ? `<img src="${img.getAttribute('src')}" alt="${img.alt}" style="${img.getAttribute('style') || ''}" />`
-          : `<span class="poster__big" aria-hidden="true">${big ? big.textContent : ''}</span>`;
-        $('[data-ad-num]').textContent = card.querySelector('.poster__top span')?.textContent || '';
-        $('[data-ad-name]').textContent = card.querySelector('.poster__name')?.textContent || '';
-        $('[data-ad-role]').textContent = card.querySelector('.poster__role')?.textContent || '';
-        $('[data-ad-info]').replaceChildren(card.querySelector('template[data-artist-info]').content.cloneNode(true));
-        dlg.scrollTop = 0;
-        dlg.showModal();
-        root.classList.add('ad-open');
-        lenis?.stop();
-      });
-    });
-    dlg.querySelector('[data-ad-close]')?.addEventListener('click', close);
-    // click on the backdrop (outside the drawer) closes it
-    dlg.addEventListener('click', e => {
-      const r = dlg.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
-    });
-    dlg.addEventListener('close', () => { root.classList.remove('ad-open'); lenis?.start(); });
-  }
+  /* touch: tap a poster to toggle its panel */
+  document.querySelectorAll('.poster').forEach(p => p.addEventListener('click', e => {
+    if (e.target.closest('a') || matchMedia('(hover: hover)').matches) return;
+    p.classList.toggle('is-open');
+  }));
 
-  if (!hasGsap) { document.querySelectorAll('[data-hero-title] .ln > span, [data-hero-lead] .ln > span').forEach(s => s.style.transform = 'none'); return; }
+  /* ---------- principles odometer (works with or without GSAP) ---------- */
+  const odo = document.querySelector('[data-odo]');
+  const odoBar = document.querySelector('[data-odo-bar]');
+  const principles = [...document.querySelectorAll('[data-principle]')];
+  const odoIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = +e.target.dataset.principle;
+    if (odo) odo.style.transform = `translateY(${-n * 20}%)`;
+    if (odoBar) odoBar.style.transform = `scaleX(${(n + 1) / principles.length})`;
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  principles.forEach(p => odoIO.observe(p));
+
+  if (!hasGsap) { document.querySelectorAll('[data-hero-title] .ln > span').forEach(s => s.style.transform = 'none'); return; }
 
   /* ============================================================
      GSAP layer
@@ -167,11 +154,11 @@
     const { motion, desk } = ctx.conditions;
 
     /* hero intro */
-    const lines = gsap.utils.toArray('[data-hero-title] .ln > span, [data-hero-lead] .ln > span');
+    const lines = gsap.utils.toArray('[data-hero-title] .ln > span');
     if (motion) {
       gsap.timeline({ defaults: { ease: EXPO } })
         .from('[data-hero-media]', { scale: 1.12, duration: 2.2 }, 0)
-        .from(lines, { yPercent: 125, duration: 1.3, stagger: .09 }, .15)
+        .from(lines, { yPercent: 110, duration: 1.3, stagger: .09 }, .15)
         .from('[data-hero-row] > *, .hero__foot, .hero__meta', { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1, stagger: .07 }, .55)
         .from('.hd', { autoAlpha: 0, duration: .8 }, .4);
 
@@ -201,7 +188,7 @@
     if (motion) {
       gsap.utils.toArray('[data-split]').forEach(h => {
         gsap.from(h.querySelectorAll('.split-w > span'), {
-          yPercent: 125, duration: 1.1, ease: EXPO, stagger: .06,
+          yPercent: 105, duration: 1.1, ease: EXPO, stagger: .06,
           scrollTrigger: { trigger: h, start: 'top 88%', once: true }
         });
       });
