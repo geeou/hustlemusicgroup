@@ -12,9 +12,8 @@
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   if (!hasGsap) root.classList.add('no-gsap');
 
-  /* ---------- hero video: vertical cut on phones, live timecode, pause ---------- */
+  /* ---------- hero video: vertical cut on phones, pause ---------- */
   const video = document.querySelector('[data-hero-video]');
-  const tc = document.querySelector('[data-timecode]');
   const pauseBtn = document.querySelector('[data-pause]');
   if (video) {
     const pick = () => {
@@ -29,8 +28,6 @@
     pick();
     addEventListener('resize', debounce(pick, 250));
     if (mqReduce.matches) { video.removeAttribute('autoplay'); video.pause(); pauseBtn?.classList.add('is-paused'); pauseBtn?.setAttribute('aria-pressed', 'true'); pauseBtn?.setAttribute('aria-label', 'Riproduci showreel'); }
-    const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    video.addEventListener('timeupdate', () => { if (tc) tc.textContent = fmt(video.currentTime); });
     pauseBtn?.addEventListener('click', () => {
       if (video.paused) { video.play(); pauseBtn.classList.remove('is-paused'); pauseBtn.setAttribute('aria-pressed', 'false'); pauseBtn.setAttribute('aria-label', 'Pausa showreel'); }
       else { video.pause(); pauseBtn.classList.add('is-paused'); pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.setAttribute('aria-label', 'Riproduci showreel'); }
@@ -159,7 +156,7 @@
       gsap.timeline({ defaults: { ease: EXPO } })
         .from('[data-hero-media]', { scale: 1.12, duration: 2.2 }, 0)
         .from(lines, { yPercent: 110, duration: 1.3, stagger: .09 }, .15)
-        .from('[data-hero-row] > *, .hero__foot, .hero__meta', { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1, stagger: .07 }, .55)
+        .from('[data-hero-row] > *, .hero__foot', { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1, stagger: .07 }, .55)
         .from('.hd', { autoAlpha: 0, duration: .8 }, .4);
 
       /* hero parallax out */

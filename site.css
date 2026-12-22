@@ -186,7 +186,6 @@ html { scrollbar-color: var(--line) var(--ink); }
 }
 .hero__shade { position: absolute; inset: 0; background:
   linear-gradient(180deg, rgba(18,17,17,.55) 0%, rgba(18,17,17,0) 26%, rgba(18,17,17,.15) 55%, rgba(18,17,17,.92) 100%); }
-.hero__meta { position: absolute; top: calc(var(--hd) + 8px); left: var(--g); right: var(--g); display: flex; justify-content: space-between; color: var(--p-52); font-variant-numeric: tabular-nums; }
 .hero__in { position: relative; padding: 0 var(--g) clamp(20px, 2.6vw, 36px); }
 .hero__title { font-size: calc(clamp(2.7rem, 6.4vw, 6rem) * var(--k-display) * var(--k-hero)); letter-spacing: calc(-.04em + var(--track-adj)); line-height: calc(.96 * var(--lh-display)); max-width: 17ch; text-wrap: balance; }
 .hero__title em { font-style: normal; color: rgba(252,252,250,.48); }
@@ -195,7 +194,7 @@ html { scrollbar-color: var(--line) var(--ink); }
 .hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: clamp(28px, 3vw, 44px); padding-top: 22px; border-top: 1px solid var(--p-12); }
 .hero__sub { font-size: calc(.78rem * var(--k-body)); line-height: calc(var(--lh-body) * .97); letter-spacing: .04em; color: var(--p-72); max-width: 46ch; }
 .hero__cta { display: flex; gap: 10px; flex-shrink: 0; }
-.hero__foot { display: flex; justify-content: space-between; align-items: center; margin-top: clamp(22px, 2.4vw, 32px); color: var(--p-52); font-size: .6875rem; }
+.hero__foot { display: flex; justify-content: center; margin-top: clamp(22px, 2.4vw, 32px); }
 .hero__pause { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--p-12); color: var(--p-52); transition: color .2s var(--out), border-color .2s var(--out), transform .16s var(--out); }
 .hero__pause:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .hero__pause:hover { color: var(--paper); border-color: var(--p-52); } }
@@ -469,7 +468,6 @@ details[open]::details-content { block-size: auto; }
 }
 @media (max-width: 560px) {
   .acc__body { padding-left: 0; }
-  .hero__foot span:first-child { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
