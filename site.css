@@ -22,13 +22,13 @@
   --i-25: rgba(18, 17, 17, .22);
 
   --display: 'Clash Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --mono: 'Menlo', 'SF Mono', 'SFMono-Regular', ui-monospace, 'Roboto Mono', monospace;
+  --mono: Verdana, Geneva, 'DejaVu Sans', sans-serif;
 
   --g: clamp(20px, 4vw, 64px);
   --hd: 76px;
   --sec: clamp(104px, 12vw, 190px);
 
-  /* tweakable via the dev panel */
+  /* global type and spacing controls */
   --k-display: 1;      /* scale of all display headings */
   --k-hero: 1;         /* extra scale for the hero headline */
   --k-body: 1;         /* scale of mono reading text */
